@@ -68,7 +68,7 @@ namespace Grade
 			return response;
         }
 
-        public (bool, string) Post(Dictionary<string, string> args, string relPath)
+        public async Task<(bool, string)> PostAsync(Dictionary<string, string> args, string relPath)
         {
             var newuriB = new UriBuilder(
 #if LOCAL
@@ -94,8 +94,8 @@ namespace Grade
             string result = "";
             try
             {
-                var response = client.PostAsync(Uri, content).Result;
-                result = response.Content.ReadAsStringAsync().Result;
+                var response = await client.PostAsync(Uri, content);
+                result = await response.Content.ReadAsStringAsync();
                 success = response.IsSuccessStatusCode;
             }
 			catch (Exception e) when (e is HttpRequestException || e is TaskCanceledException || e is InvalidOperationException || e is UriFormatException || e is AggregateException)
@@ -105,7 +105,7 @@ namespace Grade
 			return (success, result);
         }
 
-		public static (bool, string) PostNoUser(Dictionary<string, string> query_args, Dictionary<string, string> form_urlencoded_args, string relPath)
+		public static async Task<(bool, string)> PostNoUserAsync(Dictionary<string, string> query_args, Dictionary<string, string> form_urlencoded_args, string relPath)
 		{
 			var newuriB = new UriBuilder(
 #if LOCAL
@@ -130,8 +130,8 @@ namespace Grade
 			string result = "";
 			try
 			{
-				var response = client.PostAsync(Uri, content).Result;
-				result = response.Content.ReadAsStringAsync().Result;
+				var response = await client.PostAsync(Uri, content);
+				result = await response.Content.ReadAsStringAsync();
 				success = response.IsSuccessStatusCode;
 			}
 			catch (Exception e) when (e is HttpRequestException || e is TaskCanceledException || e is InvalidOperationException || e is UriFormatException || e is AggregateException)
@@ -194,7 +194,7 @@ namespace Grade
             return TeacherJournalResponse.FromJson(await Request(args, "discipline/journal")).Response;
         }
 
-        public (bool, string) TeacherPostSetRate(long recordBookID, long disciplineID, long submoduleID, int rate)
+        public async Task<(bool, string)> TeacherPostSetRateAsync(long recordBookID, long disciplineID, long submoduleID, int rate)
         {
             var args = new Dictionary<string, string>
             {
@@ -203,14 +203,14 @@ namespace Grade
                 { nameof(submoduleID), submoduleID.ToString() },
                 { nameof(rate), rate.ToString() }
             };
-            var rawRes = Post(args, "set_rate");
+            var rawRes = await PostAsync(args, "set_rate");
             if (!rawRes.Item1)
                 return rawRes;
 			var res = PostRequestResponse.FromJson(rawRes.Item2).Response;
             return (res.Success, res.Message);
         }
 
-        public (bool, string) TeacherPostSetAttendance(long lessonID, long recordBookID, bool attendance)
+        public async Task<(bool, string)> TeacherPostSetAttendanceAsync(long lessonID, long recordBookID, bool attendance)
         {
             var args = new Dictionary<string, string>
             {
@@ -218,14 +218,14 @@ namespace Grade
                 { nameof(recordBookID), recordBookID.ToString() },
                 { nameof(attendance), (attendance? 1 : 0).ToString() }
             };
-            var rawRes = Post(args, "set_attendance");
+            var rawRes = await PostAsync(args, "set_attendance");
 			if (!rawRes.Item1)
 				return rawRes;
 			var res = PostRequestResponse.FromJson(rawRes.Item2).Response;
             return (res.Success, res.Message);
         }
 
-        public (bool, string) TeacherPostCreateLesson(long disciplineID, DateTime date, LessonType lessonType, Subgroup lessonSubgroup = null)
+        public async Task<(bool, string)> TeacherPostCreateLessonAsync(long disciplineID, DateTime date, LessonType lessonType, Subgroup lessonSubgroup = null)
         {
             var args = new Dictionary<string, string>
             {
@@ -235,34 +235,34 @@ namespace Grade
             };
             if (lessonSubgroup != null)
                 args.Add(nameof(lessonSubgroup), lessonSubgroup.Id.ToString());
-            var rawRes = Post(args, "create_lesson");
+            var rawRes = await PostAsync(args, "create_lesson");
 			if (!rawRes.Item1)
 				return rawRes;
 			var res = PostRequestResponse.FromJson(rawRes.Item2).Response;
             return (res.Success, res.Message);
         }
 
-		public (bool, string) TeacherPostDeleteLesson(long disciplineID, long lessonID)
+		public async Task<(bool, string)> TeacherPostDeleteLessonAsync(long disciplineID, long lessonID)
 		{
 			var args = new Dictionary<string, string>
 			{
 				{ nameof(disciplineID), disciplineID.ToString() },
 				{ nameof(lessonID), lessonID.ToString() }
 			};
-            var rawRes = Post(args, "delete_lesson");
+            var rawRes = await PostAsync(args, "delete_lesson");
 			if (!rawRes.Item1)
 				return rawRes;
 			var res = PostRequestResponse.FromJson(rawRes.Item2).Response;
 			return (res.Success, res.Message);
 		}
-        public static (bool, string) PostGetToken(string login, string password)
+        public static async Task<(bool, string)> PostGetTokenAsync(string login, string password)
         {
 			var args = new Dictionary<string, string>
 			{
 				{ nameof(login), login },
 				{ nameof(password), password }
 			};
-            var rawRes = PostNoUser(new Dictionary<string, string>(), args, "auth/get_token");
+            var rawRes = await PostNoUserAsync(new Dictionary<string, string>(), args, "auth/get_token");
 			if (!rawRes.Item1)
 				return rawRes;
 			var res = GetTokenResponse.FromJson(rawRes.Item2).Response;

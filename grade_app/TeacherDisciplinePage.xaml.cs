@@ -276,7 +276,9 @@ namespace grade_app
                 FilteredGroupedJournalStudentsList.Add(g);
         }
 
-        async private void AddLesson_Clicked(object sender, EventArgs e)
+        private void AddLesson_Clicked(object sender, EventArgs e) => _ = this.RunSafelyAsync(() => AddLessonAsync(sender));
+
+        private async Task AddLessonAsync(object sender)
         {
             try
             {
@@ -285,7 +287,7 @@ namespace grade_app
                     string action = await DisplayActionSheet("Выберите тип создаваемого занятия от сегодняшнего числа", "Отмена", null, [.. TeacherJournal.LessonTypes.Select(lt => lt.Type)]);
                     if (action != null && action != "Отмена")
                     {
-                        var res = App.API.TeacherPostCreateLesson(TeacherJournal.Discipline.Id, DateTime.Today, TeacherJournal.LessonTypes.First(lt => lt.Type == action));
+                        var res = await App.API.TeacherPostCreateLessonAsync(TeacherJournal.Discipline.Id, DateTime.Today, TeacherJournal.LessonTypes.First(lt => lt.Type == action));
                         if (res.Item1 == false)
                         {
                             await DisplayAlert("CreateLesson error", res.Item2, "OK");
@@ -349,7 +351,9 @@ namespace grade_app
             }
         }
 
-        async private void DeleteLesson_Clicked(object sender, EventArgs e)
+        private void DeleteLesson_Clicked(object sender, EventArgs e) => _ = this.RunSafelyAsync(() => DeleteLessonAsync(sender));
+
+        private async Task DeleteLessonAsync(object sender)
         {
             try
             {
@@ -359,7 +363,7 @@ namespace grade_app
                     var answ = await DisplayAlert("Удалить занятие?", $"Вы действительно хотите удалить занятие \"{li.Name}\"?", "Да", "Отмена");
                     if (answ)
                     {
-                        var res = App.API.TeacherPostDeleteLesson(TeacherJournal.Discipline.Id, li.ID);
+                        var res = await App.API.TeacherPostDeleteLessonAsync(TeacherJournal.Discipline.Id, li.ID);
                         if (res.Item1 == false)
                         {
                             await DisplayAlert("DeleteLesson error", res.Item2, "OK");
@@ -380,7 +384,9 @@ namespace grade_app
             }
         }
 
-        private void Entry_Unfocused(object sender, FocusEventArgs e)
+        private void Entry_Unfocused(object sender, FocusEventArgs e) => _ = this.RunSafelyAsync(() => SetRateAsync(sender));
+
+        private async Task SetRateAsync(object sender)
         {
             if (sender is Entry entry)
             {
@@ -397,11 +403,11 @@ namespace grade_app
 
                     entry.BackgroundColor = null;
 
-                    var res = App.API.TeacherPostSetRate(student.RecordBookId, TeacherDiscipline.Discipline.Id, submodule.ID, student.Rate.Value);
+                    var res = await App.API.TeacherPostSetRateAsync(student.RecordBookId, TeacherDiscipline.Discipline.Id, submodule.ID, student.Rate.Value);
 
                     if (res.Item1 == false)
                     {
-                        DisplayAlert("SetRate error", res.Item2, "OK");
+                        await DisplayAlert("SetRate error", res.Item2, "OK");
                     }
                 }
                 catch (NullReferenceException ex)
@@ -419,7 +425,9 @@ namespace grade_app
             }
         }
 
-        private void CheckBox_CheckedChanged(object sender, CheckedChangedEventArgs e)
+        private void CheckBox_CheckedChanged(object sender, CheckedChangedEventArgs e) => _ = this.RunSafelyAsync(() => SetAttendanceAsync(sender, e));
+
+        private async Task SetAttendanceAsync(object sender, CheckedChangedEventArgs e)
         {
             try
             {
@@ -429,10 +437,10 @@ namespace grade_app
                     if (LessonPicker.SelectedItem is not LessonPickerItem lesson || !student.Attendance.HasValue)
                         return;
 
-                    var res = App.API.TeacherPostSetAttendance(lesson.ID, student.RecordBookId, student.Attendance.Value);
+                    var res = await App.API.TeacherPostSetAttendanceAsync(lesson.ID, student.RecordBookId, student.Attendance.Value);
                     if (res.Item1 == false)
                     {
-                        DisplayAlert("SetAttendance error", res.Item2, "OK");
+                        await DisplayAlert("SetAttendance error", res.Item2, "OK");
                     }
                     else
                     {

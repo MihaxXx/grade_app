@@ -9,7 +9,9 @@ namespace grade_app
             InitializeComponent();
         }
 
-        async private void Enter_btnClicked(object sender, EventArgs e)
+        private void Enter_btnClicked(object sender, EventArgs e) => _ = this.RunSafelyAsync(EnterAsync);
+
+        private async Task EnterAsync()
         {
             if (!App.IsInternetConnected())
             {
@@ -28,7 +30,7 @@ namespace grade_app
             {
                 if (login.Text != null && pass.Text != null)
                 {
-                    var res = API.PostGetToken(login.Text, pass.Text);
+                    var res = await API.PostGetTokenAsync(login.Text, pass.Text);
                     if (res.Item1)
                     {
                         var token = res.Item2;
