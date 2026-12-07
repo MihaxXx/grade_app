@@ -12,8 +12,9 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(TargetFramework)'=='net10.0-ios'">
-	  <CodesignKey>Apple Development: Created via API (77YD8MNH9R)</CodesignKey>
-	  <CodesignProvision>VS: ru.mihaxxx.grade Development</CodesignProvision>
+	  <CodesignKey>iPhone Distribution</CodesignKey>
+	  <CodesignProvision>grade</CodesignProvision>
+	  <ProvisioningType>manual</ProvisioningType>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release dev.rating|net10.0-ios|AnyCPU'">
@@ -31,10 +32,12 @@
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug prod|net10.0-ios|AnyCPU'">
 	  <MtouchDebug>True</MtouchDebug>
+	  <MtouchLink>None</MtouchLink>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug dev.rating|net10.0-ios|AnyCPU'">
 	  <MtouchDebug>True</MtouchDebug>
+	  <MtouchLink>None</MtouchLink>
 	</PropertyGroup>
   
 	<ItemGroup>
