@@ -21,6 +21,7 @@
             <ActivityIndicator x:Name="activityIndicator" IsRunning="False" IsVisible="False"/>
             <ListView ItemsSource="{Binding GroupedSubModules}"
                       IsVisible="{Binding IsVisible, Source={x:Reference activityIndicator}, Converter={xct:InvertedBoolConverter}}"
+                      CachingStrategy="RecycleElement"
                       IsGroupingEnabled="True"
                       HasUnevenRows="True"
                       SelectionMode="None"
@@ -260,6 +261,7 @@
             <ActivityIndicator x:Name="activityIndicatorJour" IsRunning="False" IsVisible="False"/>
             <ListView ItemsSource="{Binding StudentJournal}"
                       IsVisible="{Binding IsVisible, Source={x:Reference activityIndicatorJour}, Converter={xct:InvertedBoolConverter}}"
+                      CachingStrategy="RecycleElement"
                       HasUnevenRows="False"
                       SelectionMode="None"
                       BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}">

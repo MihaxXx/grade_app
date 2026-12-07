@@ -113,6 +113,7 @@
                     FontSize="{StaticResource MySubtitle}"/>
             <ActivityIndicator x:Name="activityIndicatorJournal" IsRunning="False" IsVisible="False"/>
             <ListView ItemsSource="{Binding FilteredGroupedJournalStudentsList}"
+                      CachingStrategy="RecycleElement"
                       IsGroupingEnabled="True"
                       HasUnevenRows="True"
                       SelectionMode="None"
