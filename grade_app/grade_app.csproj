@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
     <Configurations>Debug;Release;Debug prod;Debug dev.rating;Release dev.rating</Configurations>
-    <VersionPrefix>1.4.2</VersionPrefix>
+    <VersionPrefix>1.4.3</VersionPrefix>
     <Version>$(VersionPrefix)$(VersionSuffix)</Version>
 		<TargetFrameworks>net10.0</TargetFrameworks>
 		<SingleProject>true</SingleProject>
