@@ -489,16 +489,16 @@ namespace Grade
         public long? GradeNum { get; set; }
 
         [JsonProperty("Degree")]
-        public Degree Degree { get; set; }
+        public Degree? Degree { get; set; }
 
         public string ShortDegree()
         {
             switch(this.Degree)
             {
-                case Degree.Bachelor: return "бак";
-                case Degree.Master: return "маг";
-                case Degree.Postgraduate: return "асп";
-                case Degree.Specialist: return "спец";
+                case Grade.Degree.Bachelor: return "бак";
+                case Grade.Degree.Master: return "маг";
+                case Grade.Degree.Postgraduate: return "асп";
+                case Grade.Degree.Specialist: return "спец";
                 default: return Degree.ToString();
 			}
         }
