@@ -27,13 +27,20 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Label Grid.Row="0"
-                                   Grid.Column="0"
-                                   Text="{Binding Percent}"
-                                   FontAttributes="Bold"
-                                   VerticalOptions="Center"
-                                   HorizontalTextAlignment="Center"
-                                   FontSize="18"/>
+                            <Grid Grid.Row="0"
+                                  Grid.Column="0"
+                                  WidthRequest="52"
+                                  HeightRequest="52"
+                                  Margin="0,0,10,0"
+                                  VerticalOptions="Center">
+                                <Ellipse Fill="{Binding CircleColor}"/>
+                                <Label Text="{Binding Percent}"
+                                       TextColor="{Binding CircleTextColor}"
+                                       FontAttributes="Bold"
+                                       FontSize="14"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Grid>
                             <Label Grid.Row="0"
                                    Grid.Column="1"
                                    Text="{Binding Name}"

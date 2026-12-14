@@ -46,15 +46,11 @@ namespace grade_app
             {
                 foreach (var d in studentIndex.Disciplines)
                 {
-                    var percent = (d.MaxCurrentRate != 0 ? ((d.Rate == null) ? 0 : Math.Min((int)d.Rate, 100)) / (double)d.MaxCurrentRate : 0).
-                        ToString("P0");
-                    var repeatCount = Math.Max(1.ToString("P0").Length - percent.Length, 0);
-                    /// Ugly fix to make column width equal for every row regardless of UI scale and screen size, center allined text
-                    percent = string.Concat(Enumerable.Repeat(" ", repeatCount)) + percent + string.Concat(Enumerable.Repeat(" ", repeatCount));
+                    var percent = d.MaxCurrentRate != 0 ? (((d.Rate == null) ? 0 : Math.Min((int)d.Rate, 100)) / (double)d.MaxCurrentRate).ToString("P0") : "–";
                     var rates = $"{((d.Rate == null) ? 0 : d.Rate)}/{d.MaxCurrentRate}/100";
                     /// Ugly fix to make column width equal for every row regardless of UI scale and screen size, end allind text
                     rates = string.Concat(Enumerable.Repeat(" ", ((3 * 3 + 2) - rates.Length) * 2)) + rates;
-                    DisciplineItems.Add(new DisciplineItem(d.Id, percent, d.SubjectName, rates));
+                    DisciplineItems.Add(new DisciplineItem(d.Id, percent, studentIndex.Marks?.GetValueOrDefault(d.Id), d.SubjectName, rates));
                 }
             }
             else
@@ -108,10 +104,12 @@ namespace grade_app
             }
         }
     }
-    public class DisciplineItem(long id, string percent, string name, string rate)
+    public class DisciplineItem(long id, string percent, string? mark, string name, string rate)
     {
         public long ID { get; set; } = id;
         public string Percent { get; set; } = percent;
+        public Color CircleColor { get; } = EctsMarks.CircleColors(mark).Background;
+        public Color CircleTextColor { get; } = EctsMarks.CircleColors(mark).Text;
         public string Name { get; set; } = name;
         public string Rate { get; set; } = rate;
     }
