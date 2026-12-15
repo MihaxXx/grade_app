@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+  <style name="Maui.MainTheme" parent="Maui.MainTheme.Base">
+    <item name="android:textViewStyle">@style/HyphenatedTextView</item>
+  </style>
+  <style name="HyphenatedTextView" parent="Widget.AppCompat.TextView">
+    <item name="android:hyphenationFrequency">full</item>
+    <item name="android:textLocale">@string/hyphenation_locale</item>
+  </style>
+</resources>

@@ -48,8 +48,6 @@ namespace grade_app
                 {
                     var percent = d.MaxCurrentRate != 0 ? (((d.Rate == null) ? 0 : Math.Min((int)d.Rate, 100)) / (double)d.MaxCurrentRate).ToString("P0") : "–";
                     var rates = $"{((d.Rate == null) ? 0 : d.Rate)}/{d.MaxCurrentRate}/100";
-                    /// Ugly fix to make column width equal for every row regardless of UI scale and screen size, end allind text
-                    rates = string.Concat(Enumerable.Repeat(" ", ((3 * 3 + 2) - rates.Length) * 2)) + rates;
                     DisciplineItems.Add(new DisciplineItem(d.Id, percent, studentIndex.Marks?.GetValueOrDefault(d.Id), d.SubjectName, rates));
                 }
             }

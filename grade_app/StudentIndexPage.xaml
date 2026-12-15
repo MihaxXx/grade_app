@@ -51,9 +51,10 @@
                             <Label Grid.Row="0"
                                    Grid.Column="2"
                                    Text="{Binding Rate}"
+                                   MinimumWidthRequest="100"
                                    HorizontalTextAlignment="End"
                                    VerticalTextAlignment="Center"
-                                   FontSize="18"/>
+                                   FontSize="16"/>
                         </Grid>
                     </ViewCell>
                 </DataTemplate>

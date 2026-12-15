@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">grade_app</string>
+    <string name="hyphenation_locale" translatable="false"></string>
 </resources>
